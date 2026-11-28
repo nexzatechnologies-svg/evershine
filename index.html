@@ -17,6 +17,27 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Opening Logo Video Intro -->
+  <div class="intro-splash" id="intro-splash" role="dialog" aria-label="Evershine Plating Intro">
+    <div class="intro-splash__stage">
+      <video
+        id="intro-video"
+        class="intro-splash__video"
+        autoplay
+        muted
+        playsinline
+        preload="auto"
+        disablePictureInPicture
+        controlsList="nodownload nofullscreen noremoteplayback"
+      >
+        <source src="assets/intro-logo.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <button type="button" class="intro-skip" id="intro-skip" aria-label="Skip intro video">
+      Skip Intro &rarr;
+    </button>
+  </div>
+
   <!-- Top Utility Bar -->
   <div class="topbar">
     <div class="container topbar__inner">
@@ -82,7 +103,9 @@
           muted
           loop
           playsinline
-          preload="metadata"
+          preload="none"
+          disablePictureInPicture
+          controlsList="nodownload nofullscreen noremoteplayback"
         >
           <source src="assets/hero-bg.mp4" type="video/mp4" />
         </video>

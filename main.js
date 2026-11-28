@@ -5,7 +5,85 @@ document.documentElement.classList.add("js");
   const navToggle = document.getElementById("nav-toggle");
   const navMenu = document.getElementById("nav-menu");
   const video = document.getElementById("hero-video");
+  const introSplash = document.getElementById("intro-splash");
+  const introVideo = document.getElementById("intro-video");
+  const introSkip = document.getElementById("intro-skip");
   const yearEl = document.getElementById("year");
+
+  // Opening Logo Intro Video -> Auto-Hide on Finish
+  if (introSplash && introVideo) {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let dismissed = false;
+    let startGuardTimer = null;
+    let maxGuardTimer = null;
+
+    function startHeroVideo() {
+      if (!video || prefersReducedMotion) return;
+      if (video.preload === "none") {
+        video.preload = "auto";
+      }
+      video.play().catch(() => {});
+    }
+
+    function dismissIntro() {
+      if (dismissed) return;
+      dismissed = true;
+      clearTimeout(startGuardTimer);
+      clearTimeout(maxGuardTimer);
+      introSplash.classList.add("is-hidden");
+      document.body.style.overflow = "";
+      introVideo.pause();
+      startHeroVideo();
+      setTimeout(() => {
+        introSplash.hidden = true;
+      }, 700);
+    }
+
+    if (prefersReducedMotion) {
+      dismissIntro();
+    } else {
+      document.body.style.overflow = "hidden";
+
+      introVideo.defaultPlaybackRate = 2.5;
+      introVideo.playbackRate = 2.5;
+
+      introVideo.addEventListener("ended", dismissIntro, { once: true });
+      introVideo.addEventListener("error", dismissIntro, { once: true });
+      introVideo.querySelector("source")?.addEventListener("error", dismissIntro, { once: true });
+      introSkip?.addEventListener("click", dismissIntro);
+
+      document.addEventListener(
+        "keydown",
+        (e) => {
+          if (e.key === "Escape" && !dismissed) dismissIntro();
+        },
+        { once: true }
+      );
+
+      // If video fails to start within 4s (slow network / missing file), reveal site cleanly
+      startGuardTimer = setTimeout(() => {
+        if (introVideo.paused || introVideo.readyState < 2) {
+          dismissIntro();
+        }
+      }, 4000);
+
+      introVideo.addEventListener(
+        "playing",
+        () => {
+          clearTimeout(startGuardTimer);
+          introVideo.playbackRate = 2.5;
+          startHeroVideo();
+          maxGuardTimer = setTimeout(dismissIntro, 4200);
+        },
+        { once: true }
+      );
+
+      const introPlay = introVideo.play();
+      if (introPlay !== undefined) {
+        introPlay.catch(dismissIntro);
+      }
+    }
+  }
 
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
