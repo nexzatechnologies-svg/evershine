@@ -148,9 +148,9 @@ document.documentElement.classList.add("js");
       ].join("\n")
     );
 
-    window.location.href = `mailto:info@e.shine.in?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:Info@eplating.com?subject=${subject}&body=${body}`;
     if (statusEl) {
-      statusEl.textContent = "Opening your email client to send directly to info@e.shine.in...";
+      statusEl.textContent = "Opening your email client to send directly to Info@eplating.com...";
     }
   });
 
