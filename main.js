@@ -5,9 +5,6 @@ document.documentElement.classList.add("js");
   const navToggle = document.getElementById("nav-toggle");
   const navMenu = document.getElementById("nav-menu");
   const video = document.getElementById("hero-video");
-  const videoToggle = document.getElementById("video-toggle");
-  const iconPause = document.getElementById("icon-pause");
-  const iconPlay = document.getElementById("icon-play");
   const yearEl = document.getElementById("year");
 
   if (yearEl) {
@@ -46,7 +43,7 @@ document.documentElement.classList.add("js");
     { passive: true }
   );
 
-  // Hero Background Video Optimization & Play/Pause Control
+  // Hero Background Video Optimization
   if (video) {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReducedMotion) {
@@ -54,32 +51,9 @@ document.documentElement.classList.add("js");
     } else {
       const playPromise = video.play();
       if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          // Autoplay blocked fallback: show play state cleanly
-          syncVideoButtons(true);
-        });
+        playPromise.catch(() => {});
       }
     }
-
-    function syncVideoButtons(isPaused) {
-      if (!iconPause || !iconPlay || !videoToggle) return;
-      iconPause.hidden = isPaused;
-      iconPlay.hidden = !isPaused;
-      videoToggle.setAttribute(
-        "aria-label",
-        isPaused ? "Play background video" : "Pause background video"
-      );
-    }
-
-    videoToggle?.addEventListener("click", () => {
-      if (video.paused) {
-        video.play();
-        syncVideoButtons(false);
-      } else {
-        video.pause();
-        syncVideoButtons(true);
-      }
-    });
   }
 
   // Progressive Reveal Animation via IntersectionObserver
