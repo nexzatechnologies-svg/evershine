@@ -27,16 +27,24 @@ document.documentElement.classList.add("js");
     });
   }
 
-  // Sticky Header Shadow on Scroll (passive listener for 60fps)
+  // Sticky Header Shadow & Scroll-Reactive Metallic Shine (passive 60fps)
+  const rootStyle = document.documentElement.style;
   let ticking = false;
+
+  function updateScrollEffects() {
+    const y = window.scrollY;
+    header?.classList.toggle("is-scrolled", y > 24);
+    const shine = (Math.sin(y * 0.009 - 0.75) * 44).toFixed(2);
+    rootStyle.setProperty("--scroll-shine", `${shine}%`);
+    ticking = false;
+  }
+
+  updateScrollEffects();
   window.addEventListener(
     "scroll",
     () => {
       if (!ticking) {
-        window.requestAnimationFrame(() => {
-          header?.classList.toggle("is-scrolled", window.scrollY > 24);
-          ticking = false;
-        });
+        window.requestAnimationFrame(updateScrollEffects);
         ticking = true;
       }
     },

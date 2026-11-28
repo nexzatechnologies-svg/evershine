@@ -462,21 +462,41 @@ p {
     rgba(36, 49, 56, 0.46) 48%,
     rgba(82, 102, 114, 0.32) 100%
   );
-  border: 1px solid rgba(226, 232, 240, 0.34);
+  border: 1px solid rgba(226, 232, 240, 0.36);
   backdrop-filter: blur(18px) saturate(1.25);
   -webkit-backdrop-filter: blur(18px) saturate(1.25);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.44),
     inset 0 -1px 0 rgba(15, 23, 28, 0.35),
     0 16px 36px rgba(10, 16, 20, 0.3);
+  transition: border-color var(--transition), box-shadow var(--transition);
 }
 
 .hero__metrics::before {
   content: "";
   position: absolute;
-  inset: 0;
-  background: linear-gradient(112deg, rgba(255, 255, 255, 0.14) 0%, transparent 45%, rgba(255, 255, 255, 0.08) 100%);
+  inset: -40% -80%;
+  background: linear-gradient(
+    112deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.08) 44%,
+    rgba(255, 255, 255, 0.32) 50%,
+    rgba(255, 255, 255, 0.08) 56%,
+    transparent 66%
+  );
+  transform: translateX(var(--scroll-shine, -30%));
+  transition: transform 0.14s ease-out;
   pointer-events: none;
+  z-index: 0;
+}
+
+.hero__metrics:hover {
+  border-color: rgba(251, 146, 60, 0.6);
+}
+
+.hero__metrics:hover::before {
+  transform: translateX(48%);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hero__metrics::after {
@@ -485,9 +505,10 @@ p {
   top: 0;
   left: 10%;
   right: 10%;
-  height: 1.5px;
-  background: linear-gradient(90deg, transparent, rgba(253, 186, 116, 0.85), transparent);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #fdba74, #f97316, #fdba74, transparent);
   pointer-events: none;
+  z-index: 2;
 }
 
 .metric {
@@ -574,17 +595,73 @@ p {
 }
 
 .finish-pill {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.42rem 0.85rem;
+  padding: 0.45rem 0.92rem;
   border-radius: 999px;
-  background: linear-gradient(135deg, #4b5d67, #324048 55%, #465761);
-  border: 1px solid rgba(226, 232, 240, 0.28);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 12px rgba(10, 16, 20, 0.22);
+  background: linear-gradient(135deg, #4c5e69 0%, #34434b 28%, #596e7a 54%, #2d3b43 80%, #475964 100%);
+  border: 1px solid rgba(226, 232, 240, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    inset 0 -1px 0 rgba(15, 23, 28, 0.4),
+    0 6px 14px rgba(10, 16, 20, 0.25);
   font-size: 0.84rem;
   font-weight: 500;
   color: #f8fafc;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.finish-pill::before {
+  content: "";
+  position: absolute;
+  inset: -40% -80%;
+  background: linear-gradient(
+    112deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.08) 44%,
+    rgba(255, 255, 255, 0.34) 50%,
+    rgba(255, 255, 255, 0.08) 56%,
+    transparent 66%
+  );
+  transform: translateX(var(--scroll-shine, -30%));
+  transition: transform 0.14s ease-out;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.finish-pill::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16%;
+  right: 16%;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #fdba74, #f97316, #fdba74, transparent);
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.finish-pill > * {
+  position: relative;
+  z-index: 1;
+}
+
+.finish-pill:hover {
+  transform: translateY(-2px);
+  border-color: rgba(251, 146, 60, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    0 10px 20px rgba(10, 16, 20, 0.32);
+}
+
+.finish-pill:hover::before {
+  transform: translateX(48%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .swatch {
@@ -679,7 +756,7 @@ p {
   transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
 }
 
-/* Ambient chrome sheen + animated specular light sweep on hover */
+/* Ambient chrome sheen + scroll-reactive & hover specular light sweep */
 .service-card::before,
 .feature-panel::before,
 .industry-card::before,
@@ -697,8 +774,8 @@ p {
     rgba(255, 255, 255, 0.08) 56%,
     transparent 66%
   );
-  transform: translateX(-34%);
-  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateX(var(--scroll-shine, -30%));
+  transition: transform 0.14s ease-out;
   pointer-events: none;
   z-index: 1;
 }
@@ -753,6 +830,7 @@ p {
 .contact-card:hover::before,
 .quote-form:hover::before {
   transform: translateX(48%);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .service-card {
